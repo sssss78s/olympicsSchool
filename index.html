@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olympics School - Премиум репетиторы онлайн</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #6F4E37;
+            --coffee-medium: #A67B5B;
+            --coffee-light: #C8AD7F;
+            --cream: #F5F5DC;
+            --cream-dark: #E8E4D5;
+            --milk: #FFFEF7;
+            --chocolate: #3C2F2F;
+            --caramel: #D2691E;
+            --success: #8FBC8F;
+            --gradient: linear-gradient(135deg, #6F4E37, #A67B5B);
+            --gradient-light: linear-gradient(135deg, #A67B5B, #C8AD7F);
+            --gradient-accent: linear-gradient(135deg, #D2691E, #CD853F);
+            --shadow: 0 20px 40px rgba(111, 78, 55, 0.1);
+            --shadow-hover: 0 30px 60px rgba(111, 78, 55, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFFEF7, #F5F5DC);
+            color: var(--chocolate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 254, 247, 0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--cream-dark);
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.08);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-image {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.2);
+        }
+        
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--coffee-dark);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            color: var(--chocolate);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--caramel);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--coffee-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 6rem 0 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 10px 20px rgba(210, 105, 30, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(210, 105, 30, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--coffee-dark);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: var(--cream);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        
+        .section-title p {
+            color: var(--coffee-medium);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .feature-card {
+            background: var(--milk);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--cream-dark);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--coffee-light);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(111, 78, 55, 0.2);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--chocolate);
+        }
+        
+        .feature-card p {
+            color: var(--coffee-medium);
+        }
+        
+        /* Tutors Section */
+        .tutors {
+            padding: 6rem 0;
+        }
+        
+        .tutors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .tutor-card {
+            background: var(--milk);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border: 1px solid var(--cream-dark);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .tutor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--coffee-light);
+        }
+        
+        .tutor-img {
+            height: 220px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tutor-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .tutor-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--caramel);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .tutor-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .tutor-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--chocolate);
+        }
+        
+        .tutor-subject {
+            display: inline-block;
+            background: rgba(111, 78, 55, 0.1);
+            color: var(--coffee-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+        
+        .tutor-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .stars {
+            color: #fbbf24;
+        }
+        
+        .tutor-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--coffee-medium);
+        }
+        
+        .tutor-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .tutor-description {
+            margin-bottom: 1.8rem;
+            color: var(--coffee-medium);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .tutor-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .price {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--chocolate);
+        }
+        
+        .price span {
+            font-size: 0.9rem;
+            color: var(--coffee-medium);
+            font-weight: normal;
+        }
+        
+        .btn-message {
+            background: var(--gradient-accent);
+            color: white;
+            width: 100%;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+        
+        .btn-message:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(210, 105, 30, 0.3);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: var(--gradient);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .cta p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--cream);
+            color: var(--chocolate);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.7rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--caramel);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+        
+        .footer-links a {
+            color: var(--coffee-medium);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--coffee-dark);
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(111, 78, 55, 0.1);
+            border-radius: 50%;
+            color: var(--coffee-dark);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--caramel);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cream-dark);
+            color: var(--coffee-medium);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .features-grid,
+            .tutors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 0.9rem 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://t.me/i/userpic/320/Olympics_School.jpg" alt="Olympics School" class="logo-image">
+                    <div class="logo-text">Olympics School</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#top">Главная</a></li>
+                        <li><a href="#tutors">Репетиторы</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="https://t.me/olympics_school" target="_blank">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Премиум репетиторы для вашего успеха</h1>
+                <p>Элитные преподаватели с опытом подготовки к олимпиадам и топ-ВУЗам. Индивидуальный подход и гарантированный результат.</p>
+                <a href="#tutors" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Найти репетитора
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают нас</h2>
+                <p>Мы создали экосистему премиального образования с фокусом на ваши результаты</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Эксперты уровня</h3>
+                    <p>Все преподаватели - действующие эксперты ЕГЭ, олимпиадные тренеры и преподаватели ведущих ВУЗов</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Ускоренный прогресс</h3>
+                    <p>Средний рост успеваемости наших учеников - 2 балла за 1 месяц занятий по 10-балльной шкале</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Гарантия результата</h3>
+                    <p>98% наших учеников достигают поставленных учебных целей и поступают в выбранные учебные заведения</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutors Section -->
+    <section class="tutors" id="tutors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши репетиторы</h2>
+                <p>Профессиональные преподаватели с проверенной квалификацией и опытом</p>
+            </div>
+            <div class="tutors-grid">
+                <!-- Все карточки репетиторов будут кликабельными -->
+                <div class="tutor-card" onclick="window.location.href='tutor-anna-petrova.html'">
+                    <div class="tutor-img">
+                        <i class="fas fa-user-graduate"></i>
+                        <div class="tutor-badge">Топ репетитор</div>
+                    </div>
+                    <div class="tutor-info">
+                        <h3 class="tutor-name">Анна Петрова</h3>
+                        <span class="tutor-subject">Математика</span>
+                        <div class="tutor-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>4.7 (128 отзывов)</span>
+                        </div>
+                        <div class="tutor-stats">
+                            <span><i class="far fa-clock"></i> 5 лет опыта</span>
+                            <span><i class="fas fa-user-graduate"></i> 245 учеников</span>
+                        </div>
+                        <p class="tutor-description">Специализация: подготовка к ЕГЭ и ОГЭ, олимпиадная математика. Индивидуальный подход к каждому ученику.</p>
+                        <div class="tutor-price">
+                            <div class="price">1500 <span>руб/час</span></div>
+                        </div>
+                        <button class="btn btn-message" onclick="event.stopPropagation(); openMessenger('Анна Петрова')">
+                            <i class="fab fa-telegram"></i> Написать в Telegram
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Остальные карточки репетиторов с аналогичной структурой -->
+                <!-- Tutor Card 2 -->
+                <div class="tutor-card" onclick="window.location.href='tutor-ivan-sidorov.html'">
+                    <div class="tutor-img">
+                        <i class="fas fa-user-graduate"></i>
+                        <div class="tutor-badge">Эксперт ЕГЭ</div>
+                    </div>
+                    <div class="tutor-info">
+                        <h3 class="tutor-name">Иван Сидоров</h3>
+                        <span class="tutor-subject">Физика</span>
+                        <div class="tutor-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span>4.3 (96 отзывов)</span>
+                        </div>
+                        <div class="tutor-stats">
+                            <span><i class="far fa-clock"></i> 7 лет опыта</span>
+                            <span><i class="fas fa-user-graduate"></i> 312 учеников</span>
+                        </div>
+                        <p class="tutor-description">Кандидат физико-математических наук. Помогаю понять физику через эксперименты и практические задачи.</p>
+                        <div class="tutor-price">
+                            <div class="price">1800 <span>руб/час</span></div>
+                        </div>
+                        <button class="btn btn-message" onclick="event.stopPropagation(); openMessenger('Иван Сидоров')">
+                            <i class="fab fa-telegram"></i> Написать в Telegram
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tutor Card 3 -->
+                <div class="tutor-card" onclick="window.location.href='tutor-maria-kozlova.html'">
+                    <div class="tutor-img">
+                        <i class="fas fa-user-graduate"></i>
+                        <div class="tutor-badge">Носитель языка</div>
+                    </div>
+                    <div class="tutor-info">
+                        <h3 class="tutor-name">Мария Козлова</h3>
+                        <span class="tutor-subject">Английский язык</span>
+                        <div class="tutor-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>5.0 (204 отзыва)</span>
+                        </div>
+                        <div class="tutor-stats">
+                            <span><i class="far fa-clock"></i> 10 лет опыта</span>
+                            <span><i class="fas fa-user-graduate"></i> 420 учеников</span>
+                        </div>
+                        <p class="tutor-description">Носитель языка с международными сертификатами. Готовлю к IELTS, TOEFL, ЕГЭ и разговорной практике.</p>
+                        <div class="tutor-price">
+                            <div class="price">2000 <span>руб/час</span></div>
+                        </div>
+                        <button class="btn btn-message" onclick="event.stopPropagation(); openMessenger('Мария Козлова')">
+                            <i class="fab fa-telegram"></i> Написать в Telegram
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Добавьте остальные карточки по аналогии -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Готовы к прорыву в обучении?</h2>
+            <p>Свяжитесь с нами в Telegram для подбора идеального репетитора и бесплатной консультации</p>
+            <a href="https://t.me/olympics_school" class="btn btn-outline" target="_blank">
+                <i class="fab fa-telegram"></i> Написать в Telegram
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Olympics School</h3>
+                    <p>Премиальная онлайн-школа с элитными репетиторами для достижения ваших учебных целей.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="https://t.me/olympics_school" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Предметы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#tutors">Математика</a></li>
+                        <li><a href="#tutors">Физика</a></li>
+                        <li><a href="#tutors">Химия</a></li>
+                        <li><a href="#tutors">Английский язык</a></li>
+                        <li><a href="#tutors">Русский язык</a></li>
+                        <li><a href="#tutors">Информатика</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links contact-info">
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@olympics-school.ru</li>
+                        <li><i class="fab fa-telegram"></i> @olympics_school</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Образцова, 15</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Olympics School. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для открытия мессенджера
+        function openMessenger(tutorName) {
+            const message = `Здравствуйте! Я хочу записаться на занятие к репетитору ${tutorName}.`;
+            const telegramUrl = `https://t.me/olympics_school?start=${encodeURIComponent(message)}`;
+            window.open(telegramUrl, '_blank');
+        }
+        
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за карточками репетиторов и преимуществ
+        document.querySelectorAll('.tutor-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - Olympics School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #6F4E37;
+            --coffee-medium: #A67B5B;
+            --coffee-light: #C8AD7F;
+            --cream: #F5F5DC;
+            --cream-dark: #E8E4D5;
+            --milk: #FFFEF7;
+            --chocolate: #3C2F2F;
+            --caramel: #D2691E;
+            --success: #8FBC8F;
+            --gradient: linear-gradient(135deg, #6F4E37, #A67B5B);
+            --gradient-light: linear-gradient(135deg, #A67B5B, #C8AD7F);
+            --gradient-accent: linear-gradient(135deg, #D2691E, #CD853F);
+            --shadow: 0 20px 40px rgba(111, 78, 55, 0.1);
+            --shadow-hover: 0 30px 60px rgba(111, 78, 55, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFFEF7, #F5F5DC);
+            color: var(--chocolate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 254, 247, 0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--cream-dark);
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.08);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-image {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.2);
+        }
+        
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--coffee-dark);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            color: var(--chocolate);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--caramel);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--coffee-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 5rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            padding: 6rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        
+        .section-title p {
+            color: var(--coffee-medium);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .review-card {
+            background: var(--milk);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--cream-dark);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .review-card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--coffee-light);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .review-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(111, 78, 55, 0.2);
+        }
+        
+        .review-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--chocolate);
+        }
+        
+        .review-subject {
+            color: var(--coffee-dark);
+            font-weight: 600;
+        }
+        
+        .review-text {
+            color: var(--coffee-medium);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+        
+        .review-rating {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--coffee-medium);
+            font-size: 0.9rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background: var(--cream);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .stat-card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--coffee-medium);
+            font-size: 1.1rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: var(--gradient);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .cta p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 10px 20px rgba(210, 105, 30, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(210, 105, 30, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--cream);
+            color: var(--chocolate);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.7rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--caramel);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+        
+        .footer-links a {
+            color: var(--coffee-medium);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--coffee-dark);
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(111, 78, 55, 0.1);
+            border-radius: 50%;
+            color: var(--coffee-dark);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--caramel);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cream-dark);
+            color: var(--coffee-medium);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .review-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://t.me/i/userpic/320/Olympics_School.jpg" alt="Olympics School" class="logo-image">
+                    <div class="logo-text">Olympics School</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="index.html#tutors">Репетиторы</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="https://t.me/olympics_school" target="_blank">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Отзывы наших учеников</h1>
+                <p>Реальные истории успеха от тех, кто уже достиг своих учебных целей с нашими репетиторами</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Что говорят о нас</h2>
+                <p>Более 500 учеников уже доверили нам своё образование</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">АК</div>
+                        <div class="review-info">
+                            <h4>Алексей Ковалёв</h4>
+                            <div class="review-subject">Математика с Анной</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Занимался с Анной подготовкой к ЕГЭ по математике. С нуля поднял свой уровень с 50 до 85 баллов! Объясняет очень доступно, всегда на связи для вопросов. Без неё я бы не поступил в МГТУ им. Баумана!"</p>
+                    <div class="review-meta">
+                        <span>ЕГЭ по математике</span>
+                        <span>2 месяца назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">МС</div>
+                        <div class="review-info">
+                            <h4>Мария Смирнова</h4>
+                            <div class="review-subject">Английский с Екатериной</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Занималась английским для переезда за границу. С нуля за 6 месяцев достигла уровня B1. Занятия очень интересные, много разговорной практики. Теперь чувствую себя уверенно в общении!"</p>
+                    <div class="review-meta">
+                        <span>Английский язык</span>
+                        <span>3 месяца назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">ДИ</div>
+                        <div class="review-info">
+                            <h4>Дмитрий Иванов</h4>
+                            <div class="review-subject">Физика с Сергеем</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Сергей - потрясающий преподаватель! Смог заинтересовать физикой, которую я раньше не понимал. Подготовился к олимпиаде и занял призовое место. Теперь физика - мой любимый предмет!"</p>
+                    <div class="review-meta">
+                        <span>Олимпиадная физика</span>
+                        <span>1 месяц назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">ЕП</div>
+                        <div class="review-info">
+                            <h4>Елена Петрова</h4>
+                            <div class="review-subject">Химия с Ольгой</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Ольга помогла мне разобраться в органической химии, которая казалась мне тёмным лесом. Объясняет сложные темы простыми словами. Сдала ЕГЭ на 92 балла и поступила в медицинский!"</p>
+                    <div class="review-meta">
+                        <span>ЕГЭ по химии</span>
+                        <span>4 месяца назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">АН</div>
+                        <div class="review-info">
+                            <h4>Анна Новикова</h4>
+                            <div class="review-subject">Русский язык с Ириной</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Ирина - преподаватель от Бога! За 3 месяца подготовила меня к итоговому сочинению и ЕГЭ. Научила писать эссе по четкой структуре. Результат - 98 баллов! Спасибо огромное!"</p>
+                    <div class="review-meta">
+                        <span>ЕГЭ по русскому</span>
+                        <span>5 месяцев назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">ПС</div>
+                        <div class="review-info">
+                            <h4>Павел Сидоров</h4>
+                            <div class="review-subject">Информатика с Дмитрием</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Дмитрий не только подготовил меня к ЕГЭ по информатике (результат - 94 балла), но и научил программировать на Python. Теперь я студент факультета компьютерных наук ВШЭ!"</p>
+                    <div class="review-meta">
+                        <span>ЕГЭ по информатике</span>
+                        <span>6 месяцев назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">КМ</div>
+                        <div class="review-info">
+                            <h4>Ксения Морозова</h4>
+                            <div class="review-subject">Биология с Анастасией</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Анастасия смогла сделать биологию моим любимым предметом! Занятия всегда интересные, с большим количеством наглядных материалов. Сдала ЕГЭ на 96 баллов и поступила в МГУ на биологический!"</p>
+                    <div class="review-meta">
+                        <span>ЕГЭ по биологии</span>
+                        <span>3 месяца назад</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">АВ</div>
+                        <div class="review-info">
+                            <h4>Артём Васильев</h4>
+                            <div class="review-subject">Обществознание с Мариной</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Марина - эксперт в обществознании! Систематизировала все мои знания, научила писать эссе и решать сложные задания. ЕГЭ сдал на 87 баллов, хотя до занятий едва набирал 60. Рекомендую!"</p>
+                    <div class="review-meta">
+                        <span>ЕГЭ по обществознанию</span>
+                        <span>2 месяца назад</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Учеников достигают целей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Успешных учеников</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Средний рейтинг</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-label">Рекомендуют нас друзьям</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Присоединяйтесь к нашим успешным ученикам!</h2>
+            <p>Начните свой путь к учебным достижениям с профессиональным репетитором</p>
+            <a href="https://t.me/olympics_school" class="btn btn-primary" target="_blank">
+                <i class="fab fa-telegram"></i> Начать обучение
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Olympics School</h3>
+                    <p>Премиальная онлайн-школа с элитными репетиторами для достижения ваших учебных целей.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="https://t.me/olympics_school" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Предметы</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#tutors">Математика</a></li>
+                        <li><a href="index.html#tutors">Физика</a></li>
+                        <li><a href="index.html#tutors">Химия</a></li>
+                        <li><a href="index.html#tutors">Английский язык</a></li>
+                        <li><a href="index.html#tutors">Русский язык</a></li>
+                        <li><a href="index.html#tutors">Информатика</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links contact-info">
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@olympics-school.ru</li>
+                        <li><i class="fab fa-telegram"></i> @olympics_school</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Образцова, 15</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Olympics School. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Улучшенная анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Добавляем класс с анимацией с небольшой задержкой для эффекта последовательности
+                    setTimeout(() => {
+                        entry.target.classList.add('animate');
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за карточками отзывов и статистики
+        document.querySelectorAll('.review-card, .stat-card').forEach((card, index) => {
+            // Добавляем задержку для эффекта последовательного появления
+            card.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+        
+        // Дополнительная анимация для заголовка секции
+        const sectionTitle = document.querySelector('.section-title');
+        const titleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        sectionTitle.style.opacity = '0';
+        sectionTitle.style.transform = 'translateY(20px)';
+        sectionTitle.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        titleObserver.observe(sectionTitle);
+    </script>
+</body>
+</html>
